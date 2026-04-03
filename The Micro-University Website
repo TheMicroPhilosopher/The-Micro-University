@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Micro-University — Philosophy for Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0a0a0a;
+      --parchment: #ffffff;
+      --cream: #f4f4f4;
+      --gold: #700FFF;
+      --gold-light: #ffffff;
+      --rust: #0a0a0a;
+      --sage: #0a0a0a;
+      --muted: #666666;
+      --rule: #dddddd;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--parchment);
+      color: var(--ink);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.6;
+    }
+
+    /* ── HEADER / HERO ── */
+    header {
+      position: relative;
+      background-color: var(--ink);
+      color: var(--parchment);
+      padding: 80px 40px 70px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, #111111 0%, var(--ink) 65%);
+    }
+
+    .header-inner { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; }
+
+    .school-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.1s;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--parchment);
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.25s;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 300;
+      font-style: italic;
+      color: #aaaaaa;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.4s;
+    }
+
+    .header-rule {
+      width: 80px;
+      height: 1px;
+      background: var(--gold);
+      margin: 32px auto;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.5s;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.6s;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 32px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #700FFF;
+      color: #ffffff;
+      border-color: #700FFF;
+    }
+    .btn-primary:hover { background: #5800cc; border-color: #5800cc; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--parchment);
+      border-color: rgba(255,255,255,0.4);
+    }
+    .btn-secondary:hover { border-color: #ffffff; color: #ffffff; }
+
+    /* ── MANIFESTO STRIP ── */
+    .manifesto-strip {
+      background: #0a0a0a;
+      padding: 18px 40px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(16px, 2.2vw, 20px);
+      font-style: italic;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 40px; }
+    .container-wide { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    section { padding: 80px 0; }
+
+    /* ── SECTION TITLES ── */
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    h2 em { font-style: italic; color: var(--rust); }
+
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    p { margin-bottom: 18px; color: #333333; }
+
+    /* ── HORIZONTAL RULE ── */
+    .ornamental-rule {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 60px 0;
+    }
+    .ornamental-rule::before, .ornamental-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .ornamental-rule span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--gold);
+    }
+
+    /* ── PROBLEM SECTION ── */
+    .problem-section { background: var(--cream); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      margin-top: 48px;
+    }
+
+    .problem-item {
+      background: var(--cream);
+      padding: 36px 32px;
+      position: relative;
+    }
+
+    .problem-item::before {
+      content: attr(data-num);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 300;
+      color: var(--rule);
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      line-height: 1;
+    }
+
+    .problem-item p { margin: 0; font-size: 15px; }
+
+    /* ── COURSES ── */
+    .course-card {
+      border: 1px solid var(--rule);
+      background: white;
+      margin-bottom: 32px;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .course-card:hover { box-shadow: 6px 6px 0 #0a0a0a; }
+
+    .course-header {
+      background: var(--ink);
+      color: var(--parchment);
+      padding: 28px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .course-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: #0a0a0a;
+      color: #ffffff;
+      padding: 5px 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .course-title-block h3 {
+      color: var(--parchment);
+      margin-bottom: 6px;
+      font-size: clamp(22px, 3vw, 30px);
+    }
+
+    .course-title-block .course-date {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+    }
+
+    .course-body { padding: 36px; }
+
+    .course-body p { font-size: 16px; }
+
+    .course-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      margin: 28px 0;
+      padding: 28px;
+      background: var(--parchment);
+      border-left: 3px solid var(--gold);
+    }
+
+    .detail-item h4 { margin-bottom: 4px; }
+    .detail-item span { font-family: 'Cormorant Garamond', serif; font-size: 19px; color: var(--ink); }
+
+    .feature-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+
+    .feature-list li {
+      padding: 8px 0 8px 28px;
+      position: relative;
+      font-size: 16px;
+      border-bottom: 1px solid var(--rule);
+      color: #333333;
+    }
+
+    .feature-list li:last-child { border-bottom: none; }
+
+    .feature-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #0a0a0a;
+    }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      margin-top: 40px;
+    }
+
+    .pricing-card {
+      background: var(--parchment);
+      padding: 44px 40px;
+      text-align: center;
+    }
+
+    .pricing-card.featured {
+      background: var(--ink);
+      color: var(--parchment);
+    }
+
+    .pricing-card.featured h3 { color: var(--parchment); }
+    .pricing-card.featured p { color: #cccccc; }
+
+    .price-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 72px;
+      font-weight: 300;
+      line-height: 1;
+      color: #0a0a0a;
+      margin: 16px 0 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .pricing-card.featured .price-period { color: #aaaaaa; }
+    .pricing-card.featured .price-amount { color: #ffffff; }
+
+    /* ── SYLLABUS GRID ── */
+    .syllabus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .syllabus-item {
+      padding: 20px 24px;
+      border: 1px solid var(--rule);
+      background: white;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .syllabus-item:hover { border-color: var(--gold); }
+
+    .syllabus-item.available { border-left: 3px solid var(--sage); }
+    .syllabus-item.soon { border-left: 3px solid var(--gold); }
+    .syllabus-item.tbd { border-left: 3px solid var(--rule); }
+
+    .syllabus-status {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .status-available { color: var(--sage); }
+    .status-soon { color: var(--gold); }
+    .status-tbd { color: var(--muted); }
+
+    .syllabus-item p { font-size: 15px; margin: 0; }
+
+    /* ── MANIFESTO SECTION ── */
+    .manifesto-section { background: var(--ink); color: var(--parchment); }
+    .manifesto-section h2 { color: var(--parchment); }
+    .manifesto-section p { color: #cccccc; }
+
+    .manifesto-pullquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 3.5vw, 40px);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.3;
+      color: #ffffff;
+      border-left: 3px solid #ffffff;
+      padding-left: 32px;
+      margin: 40px 0;
+    }
+
+    /* ── WORKSHOPS ── */
+    .workshop-card {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      margin-bottom: 20px;
+      transition: box-shadow 0.3s;
+    }
+
+    .workshop-card:hover { box-shadow: 4px 4px 0 #0a0a0a; }
+
+    .workshop-number {
+      background: var(--ink);
+      color: #ffffff;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 80px;
+    }
+
+    .workshop-content {
+      padding: 24px 28px;
+      background: white;
+    }
+
+    .workshop-content h3 { font-size: 22px; margin-bottom: 8px; }
+    .workshop-content p { margin: 0; font-size: 15px; }
+
+    /* ── TAUGHT COURSES ── */
+    .taught-courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .taught-item {
+      padding: 10px 16px;
+      background: var(--cream);
+      border: 1px solid var(--rule);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--parchment);
+      padding: 60px 40px 40px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .footer-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .footer-links a {
+      color: #aaaaaa;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .footer-copy {
+      font-size: 13px;
+      color: #666666;
+      border-top: 1px solid #dddddd;
+      padding-top: 28px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #111111;
+      padding: 0 40px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--gold-light);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #aaaaaa;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: #0a0a0a;
+      color: #ffffff !important;
+      padding: 8px 18px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .problem-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      header { padding: 60px 24px 50px; }
+      .container, .container-wide { padding: 0 24px; }
+      section { padding: 60px 0; }
+      .course-header { flex-direction: column; }
+      .workshop-card { flex-direction: column; }
+      .workshop-number { min-width: auto; padding: 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">The Micro-University</a>
+      <ul class="nav-links">
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#curriculum">Curriculum</a></li>
+        <li><a href="#workshops">Workshops</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="https://themicrophilosopher.com/audit" class="nav-cta">Enroll</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <div class="header-inner">
+      <p class="school-label">Founded 2025 &nbsp;·&nbsp; Philosophy for Living &nbsp;·&nbsp; The Micro-Philosopher</p>
+      <h1>The <em>Micro</em>-<br>University</h1>
+      <div class="header-rule"></div>
+      <p class="tagline">A complete philosophy education — for less than 1% the cost of a degree.</p>
+      <div class="header-cta">
+        <a href="#courses" class="btn btn-primary">View Current Courses</a>
+        <a href="https://themicrophilosopher.com/audit" class="btn btn-secondary">Audit for 50% Off</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MANIFESTO STRIP -->
+  <div class="manifesto-strip">
+    "No one is willing to go slow enough. To do it the right way."
+  </div>
+
+  <!-- THE PROBLEM -->
+  <section class="problem-section" id="about">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">The Problem</p>
+        <h2>Universities have become <em>educational buffets</em></h2>
+        <p>Their expenses are out of control — which means students end up paying $50,000+. They offer everything to everyone, don't specialize in doing one thing excellently, and many have forgotten that their main purpose should be education, not research.</p>
+      </div>
+
+      <div class="problem-grid reveal">
+        <div class="problem-item" data-num="01">
+          <h4>Out of Control Costs</h4>
+          <p>$50,000+ per year for buildings, utilities, administrators — none of which improve your education.</p>
+        </div>
+        <div class="problem-item" data-num="02">
+          <h4>Diluted Focus</h4>
+          <p>Universities offer everything to lure aimless youths. You pay for what you don't want or use.</p>
+        </div>
+        <div class="problem-item" data-num="03">
+          <h4>Fluctuating Quality</h4>
+          <p>No specialization means educational quality varies wildly from class to class and professor to professor.</p>
+        </div>
+        <div class="problem-item" data-num="04">
+          <h4>The Wrong Priority</h4>
+          <p>When education becomes economic training, intellectual and spiritual development become secondary.</p>
+        </div>
+      </div>
+
+      <div class="ornamental-rule"><span>✦</span></div>
+
+      <div class="reveal">
+        <p class="section-label">The Solution</p>
+        <h2>Lean, direct, <em>real</em> learning</h2>
+        <p>Platforms like Substack allow highly qualified teachers to identify exactly what their audience needs and build courses tailored to deliver it — without buildings, utilities, security guards, or administrative bloat. The result: the same content taught at elite universities, without the absurd paywall.</p>
+        <p>The Micro-University is structured around the philosophy of the ancient Athenian schools: <strong>philosophy for living</strong>. Everything is framed as being directly useful to your own life — even the most abstract topics.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto-section">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label" style="color: var(--gold);">A Manifesto</p>
+        <h2>Information has become a commodity. The future rewards <em>perspective</em>.</h2>
+      </div>
+      <div class="manifesto-pullquote reveal">
+        "The system wasn't made for you. We have replaced spiritual transformation with information consumption."
+      </div>
+      <p class="reveal">The aims and incentives of mass education are not your own — they are social, political, and economic. Mainstream education has been captured by the pursuit of wealth, which forces it to become a new form of job training.</p>
+      <p class="reveal">Everyone needs a good teacher — someone they can struggle with and grow with. The Micro-University is built to address those real spiritual and intellectual needs: to help you actually finish one of the truly great works in the history of philosophy, and to connect with a genuine intellectual community.</p>
+      <div class="reveal" style="margin-top: 40px;">
+        <a href="#courses" class="btn btn-primary">Start Learning</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE COURSES -->
+  <section id="courses">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Current Offerings</p>
+        <h2>Live Courses <em>Now Enrolling</em></h2>
+      </div>
+
+      <!-- Course 1 -->
+      <div class="course-card reveal">
+        <div class="course-header">
+          <div class="course-title-block">
+            <h3>Heidegger's Being and Time:<br>A Complete Beginner's Course</h3>
+            <span class="course-date">Started March 15th, 2026 &nbsp;·&nbsp; Enrolling Now</span>
+          </div>
+          <span class="course-badge">Live Course #1</span>
+        </div>
+        <div class="course-body">
+          <p>The most important philosophical work of the 20th century — and one of the most difficult. <em>Being and Time</em> helps us think about our relationship to existence itself: the technological world, anxiety, death, authenticity, and other people.</p>
+          <p>This is not a series of lectures. We go through the text line-by-line, asking questions, sharing interpretations, and forming a genuine intellectual community. You will not understand everything. Neither will I. But we will make serious progress together.</p>
+
+          <div class="course-details">
+            <div class="detail-item">
+              <h4>Section 1</h4>
+              <span>Sundays, 12pm EST</span>
+            </div>
+            <div class="detail-item">
+              <h4>Section 2</h4>
+              <span>Sundays, 2pm EST</span>
+            </div>
+            <div class="detail-item">
+              <h4>Class Size</h4>
+              <span>Max 15 seats</span>
+            </div>
+            <div class="detail-item">
+              <h4>Level</h4>
+              <span>Complete Beginners</span>
+            </div>
+          </div>
+
+          <h4 style="margin-top: 8px;">What's Included</h4>
+          <ul class="feature-list">
+            <li>Weekly live classes (interactive seminar format)</li>
+            <li>All class recordings</li>
+            <li>Exclusive handouts, guides & book recommendations</li>
+            <li>Private course chat — ask questions, build community</li>
+            <li>Access to all other Micro-University courses</li>
+          </ul>
+
+          <div style="margin-top: 28px; display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="#pricing" class="btn btn-primary">Enroll — $80/month</a>
+            <a href="https://themicrophilosopher.com/audit" class="btn btn-secondary" style="background:transparent; color: var(--ink); border-color: var(--rule);">Audit — 50% Off</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="course-card reveal">
+        <div class="course-header">
+          <div class="course-title-block">
+            <h3>Nietzsche: Beyond Good & Evil</h3>
+            <span class="course-date">Starts April 18th, 2026 &nbsp;·&nbsp; 11am EST</span>
+          </div>
+          <span class="course-badge">Live Course #2</span>
+        </div>
+        <div class="course-body">
+          <p>An in-depth, chapter-by-chapter reading of Nietzsche's groundbreaking work — <em>a critique of modernity: modern sciences, modern arts, even modern politics</em> — and an indication of an opposing, yes-saying type.</p>
+          <p>Using the Walter Kaufmann translation, we'll move through the text together, developing your ability to read philosophy at the source and think for yourself.</p>
+
+          <div class="course-details">
+            <div class="detail-item">
+              <h4>Schedule</h4>
+              <span>10 weeks</span>
+            </div>
+            <div class="detail-item">
+              <h4>Translation</h4>
+              <span>Walter Kaufmann</span>
+            </div>
+            <div class="detail-item">
+              <h4>Class Size</h4>
+              <span>Max 15 seats</span>
+            </div>
+          </div>
+
+          <h4>Reading Schedule</h4>
+          <ul class="feature-list">
+            <li>Week 1 — Introduction to Nietzsche and Beyond Good & Evil</li>
+            <li>Week 2–3 — On The Prejudices of Philosophers</li>
+            <li>Week 4 — The Free Spirit</li>
+            <li>Week 5 — What Is Religious</li>
+            <li>Week 6 — Natural History of Morals</li>
+            <li>Week 7 — We Scholars</li>
+            <li>Week 8 — Our Virtues</li>
+            <li>Week 9 — Peoples and Fatherlands</li>
+            <li>Week 10 — What Is Noble</li>
+          </ul>
+
+          <div style="margin-top: 28px; display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="#pricing" class="btn btn-primary">Enroll — $80/month</a>
+            <a href="https://themicrophilosopher.com/audit" class="btn btn-secondary" style="background:transparent; color: var(--ink); border-color: var(--rule);">Audit — 50% Off</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" style="background: var(--cream); padding: 80px 0;">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Pricing</p>
+        <h2>Simple, <em>fair</em> pricing</h2>
+        <p>One subscription gives you access to every current and future Micro-University course. Cancel anytime.</p>
+      </div>
+
+      <div class="pricing-grid reveal">
+        <div class="pricing-card">
+          <h4>Spectator / Auditor</h4>
+          <h3>Full Access, Self-Paced</h3>
+          <div class="price-amount">$40</div>
+          <div class="price-period">/ month &nbsp;·&nbsp; 50% off</div>
+          <p style="font-size: 15px;">Access to recordings, handouts, course resources, and chat — everything except live calls. Perfect if you can't make the live sessions or want to learn at your own pace.</p>
+          <a href="https://themicrophilosopher.com/audit" class="btn btn-primary" style="margin-top: 24px; display: inline-block;">Join as Auditor</a>
+        </div>
+        <div class="pricing-card featured">
+          <h4 style="color: var(--gold);">Full Member</h4>
+          <h3>Live Seminar Access</h3>
+          <div class="price-amount">$80</div>
+          <div class="price-period">/ month &nbsp;·&nbsp; cancel anytime</div>
+          <p>Weekly live seminars (capped at 15), all recordings, handouts, private chat, and access to every current and future Micro-University course. $20 per class.</p>
+          <a href="#" class="btn btn-primary" style="margin-top: 24px; display: inline-block;">Subscribe & Enroll</a>
+        </div>
+      </div>
+
+      <p class="reveal" style="margin-top: 32px; text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--muted);">Compare this to $25,000+ per year at a traditional university.</p>
+    </div>
+  </section>
+
+  <!-- FULL CURRICULUM -->
+  <section id="curriculum">
+    <div class="container-wide">
+      <div class="reveal">
+        <p class="section-label">The Full Curriculum</p>
+        <h2>Everything you'd learn in a <em>philosophy degree</em></h2>
+        <p>The Micro-University is being built around two tiers: introductory self-paced courses that cover the bachelor's-level curriculum, and advanced seminar-style courses focused on specific books, philosophers, and niche topics.</p>
+      </div>
+
+      <div class="ornamental-rule"><span>I</span></div>
+
+      <div class="reveal">
+        <h3>Introductory Courses</h3>
+        <p style="font-size: 15px; color: var(--muted);">Self-paced. Foundational. The building blocks of a complete philosophy education.</p>
+        <div class="syllabus-grid">
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">May 2026</span>
+            <p>Introduction to Philosophy</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">May 2026</span>
+            <p>Introduction to Ethics</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">May 2026</span>
+            <p>Introduction to Greek Philosophy</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">June 2026</span>
+            <p>Introduction to Logic</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">June 2026</span>
+            <p>Introduction to Stoicism</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">August 2026</span>
+            <p>Introduction to Meta-Philosophy</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">August 2026</span>
+            <p>Introduction to Existentialism</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">December 2026</span>
+            <p>Introduction to Buddhism</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">February 2027</span>
+            <p>Introduction to Political Philosophy</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Introduction to Aesthetics</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Introduction to Philosophy of Mind</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Introduction to Philosophy of Religion</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Philosophy of Physics: Space & Time</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Philosophy of Physics: Quantum Mechanics</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ornamental-rule"><span>II</span></div>
+
+      <div class="reveal">
+        <h3>Advanced Seminar Courses</h3>
+        <p style="font-size: 15px; color: var(--muted);">Small, intensive, text-focused. Unlock as you progress.</p>
+        <div class="syllabus-grid">
+          <div class="syllabus-item available">
+            <span class="syllabus-status status-available">Enrolling Now</span>
+            <p>Heidegger's Being and Time</p>
+          </div>
+          <div class="syllabus-item available">
+            <span class="syllabus-status status-available">Starts April 18</span>
+            <p>Nietzsche: Beyond Good & Evil</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">May 2026</span>
+            <p>Philosophy of Life & Death</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">August 2026</span>
+            <p>Meta-Philosophy</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">December 2026</span>
+            <p>Philosophy of Economics</p>
+          </div>
+          <div class="syllabus-item soon">
+            <span class="syllabus-status status-soon">December 2026</span>
+            <p>Philosophy of Technology</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Marx and Marxism</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Hegel</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Adam Smith</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Late Wittgenstein</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Kierkegaard</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Dostoevsky</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>Nihilism and the "Death of God"</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>The Philosophy of Pain</p>
+          </div>
+          <div class="syllabus-item tbd">
+            <span class="syllabus-status status-tbd">TBD</span>
+            <p>The Philosophy of Pleasure</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSHOPS -->
+  <section id="workshops" style="background: var(--cream);">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Special Events</p>
+        <h2>Workshops & <em>One-Off Events</em></h2>
+        <p>Intensive workshops designed to cover a lot of ground in a short period of time.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="workshop-card">
+          <div class="workshop-number">I</div>
+          <div class="workshop-content">
+            <h4>Coming Soon</h4>
+            <h3>The History of Western Philosophy (In 4 Hours)</h3>
+            <p>Every major figure in the history of Western philosophy — at a high level. See the macro-patterns across the entire tradition and figure out where to invest your time.</p>
+          </div>
+        </div>
+
+        <div class="workshop-card">
+          <div class="workshop-number">II</div>
+          <div class="workshop-content">
+            <h4>Coming Soon</h4>
+            <h3>Build Your Own Philosophy (In 4 Hours)</h3>
+            <p>Develop a minimum viable personal philosophy from scratch. Frameworks, concepts, and a structured process to organize your core beliefs and values — in a single intensive day.</p>
+          </div>
+        </div>
+
+        <div class="workshop-card">
+          <div class="workshop-number">III</div>
+          <div class="workshop-content">
+            <h4>Free Resource</h4>
+            <h3>Heidegger's Philosophical Project: An Introduction for Complete Beginners</h3>
+            <p>A free introductory webinar on Heidegger's radical project in <em>Being and Time</em> — why the entire history of Western philosophy rests on a fundamental error, and why that matters today.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / CREDENTIALS -->
+  <section>
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">The Instructor</p>
+        <h2>A philosophical <em>generalist</em> — by design</h2>
+        <p>Over the course of a PhD, I quietly trained myself to become a broad philosophical generalist by teaching new subjects every semester — developing pattern recognition and frameworks that allow me to contextualize new information across sub-fields. I have never forgotten the struggle it took to get to this point: the struggle to read, to write, to understand and actually enjoy philosophy.</p>
+        <p>I created The Micro-University to help people the way I remember needing help — to remove the stupid roadblocks, the random French words that cause anxiety, the little things that get in the way and prevent real progress.</p>
+      </div>
+
+      <div class="reveal" style="margin-top: 40px;">
+        <h4>Courses Taught Since Starting PhD</h4>
+        <div class="taught-courses">
+          <div class="taught-item">PHIL 001 · Intro to Philosophy</div>
+          <div class="taught-item">PHIL 127 · Existentialism</div>
+          <div class="taught-item">PHIL 298 · Philosophy as Art of Living</div>
+          <div class="taught-item">PHIL 1380 · Aesthetics</div>
+          <div class="taught-item">PHIL 1110 · Ancient Greek Philosophy</div>
+          <div class="taught-item">PHIL 2221 · Philosophy: East & West</div>
+          <div class="taught-item">PHIL 1330 · Intro to Ethics</div>
+          <div class="taught-item">PHIL 1433 · Social Contract</div>
+          <div class="taught-item">PHIL 1342 · Bioethics</div>
+          <div class="taught-item">PHIL 2450 · Justice, Law & Morality</div>
+          <div class="taught-item">ETHC 2000 · Ethics and Society</div>
+          <div class="taught-item">SPRO 1000 · Scientific Reasoning</div>
+          <div class="taught-item">PHIL 1450 · Philosophy of Law</div>
+          <div class="taught-item">PHIL 1343 · Environmental Ethics</div>
+          <div class="taught-item">PHIL 25 · Philosophy of Science</div>
+          <div class="taught-item">VLST 1010 · Eye, Mind, Image</div>
+          <div class="taught-item">ISP 0001 · The Self in Transformation</div>
+          <div class="taught-item">PHIL 26 · Philosophy of Space & Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="background: var(--ink); text-align: center; padding: 100px 40px;">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label" style="color: var(--gold);">Ready to Begin?</p>
+        <h2 style="color: var(--parchment);">This is the <em>real deal</em>.</h2>
+        <p style="color: #cccccc; max-width: 560px; margin: 0 auto 40px; font-size: 18px;">There is so much philosophy online that makes things so incredibly simple that people are left yearning for the actual thing. We go slow. We go deep. We go together.</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="#courses" class="btn btn-primary">Enroll in a Live Course</a>
+          <a href="https://themicrophilosopher.com/audit" class="btn btn-secondary">Audit for 50% Off</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">The Micro-University</div>
+    <div class="footer-sub">A project of The Micro-Philosopher &nbsp;·&nbsp; Founded 2025</div>
+    <div class="footer-links">
+      <a href="#courses">Courses</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#workshops">Workshops</a>
+      <a href="#about">About</a>
+      <a href="https://themicrophilosopher.com/audit">Audit Program</a>
+    </div>
+    <div class="footer-copy">
+      © 2025 The Micro-Philosopher Incorporated. Philosophy for Living.
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Stagger child reveals
+    document.querySelectorAll('.problem-grid, .syllabus-grid, .taught-courses').forEach(grid => {
+      grid.querySelectorAll('.problem-item, .syllabus-item, .taught-item').forEach((item, i) => {
+        item.style.transitionDelay = `${i * 0.05}s`;
+      });
+    });
+  </script>
+</body>
+</html>
